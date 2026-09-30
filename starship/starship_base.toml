@@ -5,7 +5,7 @@ palette = "my_palette"
 # Formát promptu (Ostrý industriálny štýl)
 format = """
 [ ](bg:color1)\
-[SYLWAN❯ ](fg:color7 bg:color1)\
+[PRESTON❯ ](fg:color7 bg:color1)\
 $directory\
 [](fg:color1 bg:color8)\
 $git_branch\
@@ -23,4 +23,5 @@ truncation_length = 3
 success_symbol = "[ ❯](bold color9)"
 error_symbol = "[ ✖](bold color9)"
 
+[palettes.my_palette]
 # SCRIPT IMPORT COLORS HERE:

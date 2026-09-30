@@ -1,34 +1,35 @@
 [icon]
 prepend_rules = [
-  { name = "*/", fg = "color1" },  # Priečinky budú tvoja červená
-  { name = "*.log", fg = "color1" },
-  { name = "*", fg = "color7" }    # Ostatné bledošedé
+  { name = "*/", fg = "1" },  # Priečinky budú tvoja červená
+  { name = "*.log", fg = "1" },
+  { name = "*", fg = "7" }    # Ostatné bledošedé
 ]
 
 [manager]
-hovered         = { fg = "color8", bg = "color3", bold = true }
-preview_hovered = { fg = "color8", bg = "color3", bold = true }
+hovered         = { fg = "8", bg = "3", bold = true }
+preview_hovered = { fg = "8", bg = "3", bold = true }
 
 
 # Čiary (Cyan)
 border_symbol   = "│"
-border_style    = { fg = "color11" }
+border_style    = { fg = "11" }
 
 [status]
 separator_open  = ""
 separator_close = ""
-separator_style = { fg = "color1", bg = "color13" }
+separator_style = { fg = "1", bg = "13" }
 
 # Režimy (Dole v lište)
-mode_normal = { fg = "color8", bg = "color5", bold = true }
-mode_select = { fg = "color8", bg = "color4", bold = true }
-mode_unset  = { fg = "color8", bg = "color2", bold = true }
+mode_normal = { fg = "8", bg = "5", bold = true }
+mode_select = { fg = "8", bg = "4", bold = true }
+mode_unset  = { fg = "8", bg = "2", bold = true }
 
 [which]
 cols = 3
-mask = { bg = "color8" }
+mask = { bg = "8" }
 #cand = { fg = "color9" }
-rest = { fg = "color7" }
+rest = { fg = "7" }
 #desc = { fg = "color1" }
 
+[palette]
 #SCRIPT IMPORTED COLORS

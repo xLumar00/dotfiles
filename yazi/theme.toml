@@ -1,0 +1,58 @@
+[icon]
+prepend_rules = [
+  { name = "*/", fg = "1" },  # Priečinky budú tvoja červená
+  { name = "*.log", fg = "1" },
+  { name = "*", fg = "7" }    # Ostatné bledošedé
+]
+
+[manager]
+hovered         = { fg = "8", bg = "3", bold = true }
+preview_hovered = { fg = "8", bg = "3", bold = true }
+
+
+# Čiary (Cyan)
+border_symbol   = "│"
+border_style    = { fg = "11" }
+
+[status]
+separator_open  = ""
+separator_close = ""
+separator_style = { fg = "1", bg = "13" }
+
+# Režimy (Dole v lište)
+mode_normal = { fg = "8", bg = "5", bold = true }
+mode_select = { fg = "8", bg = "4", bold = true }
+mode_unset  = { fg = "8", bg = "2", bold = true }
+
+[which]
+cols = 3
+mask = { bg = "8" }
+#cand = { fg = "color9" }
+rest = { fg = "7" }
+#desc = { fg = "color1" }
+
+[palette]
+#SCRIPT IMPORTED COLORS
+background = "#121212"
+foreground = "#EDEDED"
+selection_background = "#3D241A"
+selection_foreground = "#FFFFFF"
+cursor = "#FF2A2A"
+cursor_text_color = "#121212"
+url_color = "#D4D4D4"
+color0 = "#121212"
+color8 = "#5E5E5E"
+color1 = "#CC241D"
+color9 = "#FF3333"
+color2 = "#8A8A8A"
+color10 = "#C8C8C8"
+color3 = "#B86B43"
+color11 = "#D48259"
+color4 = "#6E6E6E"
+color12 = "#A8A8A8"
+color5 = "#828282"
+color13 = "#BFBFBF"
+color6 = "#949494"
+color14 = "#E0E0E0"
+color7 = "#D4D4D4"
+color15 = "#FFFFFF"

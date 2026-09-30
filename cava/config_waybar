@@ -1,0 +1,11 @@
+[general]
+bars = 70
+autosens = 0
+sensitivity = 150
+framerate = 60
+
+[output]
+method = raw
+raw_target = "/dev/stdout"
+data_format = ascii
+ascii_max_range = 8
