@@ -1,55 +1,142 @@
+// ====================================================================================================
+// config.jsonc
+// Waybar layout and module configuration.
+// ====================================================================================================
+
+
+// ====================================================================================================
+// Layout
+// ====================================================================================================
+
 {
-    "layer": "top",
-    "position": "top",
-    "height": 30,
-    "modules-left": ["hyprland/workspaces", "custom/cava"],
-    "modules-center": ["hyprland/window"],
-    "modules-right": ["pulseaudio", "network", "cpu", "memory","power-profiles-daemon", "battery", "clock", "tray"],
+  "layer": "top",
+  "position": "top",
+  "height": 30,
 
-    "hyprland/workspaces": {
-        "format": "{name}",
-        "on-click": "activate"
-    },
-    "clock": {
-        "format": "{:%H:%M | %d.%m.}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-    },
-    "battery": {
-        "format": "{icon} {capacity}%",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "",
-        "format-icons": {
-            "default": ["", "", ""]
-        },
-        "on-click": "pulsemixer"
-    },
-    "memory": {
-        "interval": 30,
-        "format": "{used:0.1f}GB",
-        "tooltip-format": "Memory: {used:0.1f}GB / {total:0.1f}GB"
-    },
-    "power-profiles-daemon": {
-        "format": "{icon}",
-        "tooltip-format": "Profil: {profile}\nZdroj: {driver}",
-        "tooltip": true,
-        "format-icons": {
-              "performance": "",
-              "balanced": "",
-              "power-saver": ""
-        }
-    },
-    "custom/cava": {
-        "format": "{}",
-        "exec": "cava -p ~/.config/cava/config_waybar | sed -u 's/;//g;s/0/ /g;s/1/ /g;s/2/▂/g;s/3/▃/g;s/4/▄/g;s/5/▅/g;s/6/▆/g;s/7/▇/g;s/8/█/g'"
-    },
+  // Modules on the left, center, and right.
+  "modules-left": [
+    "hyprland/workspaces",
+    "custom/cava"
+  ],
+  "modules-center": [
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    "network",
+    "cpu",
+    "memory",
+    "idle_inhibitor",
+    "power-profiles-daemon",
+    "battery",
+    "clock",
+    "tray"
+  ],
 
 
+  // ====================================================================================================
+  // Workspaces
+  // ====================================================================================================
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate"
+  },
 
 
+  // ====================================================================================================
+  // Clock
+  // ====================================================================================================
+
+  "clock": {
+    "format": "{:%H:%M | %d.%m.}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
 
 
+  // ====================================================================================================
+  // Battery
+  // ====================================================================================================
 
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+
+
+  // ====================================================================================================
+  // Audio
+  // ====================================================================================================
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+
+
+  // ====================================================================================================
+  // Memory
+  // ====================================================================================================
+
+  "memory": {
+    "interval": 30,
+    "format": "{used:0.1f}GB",
+    "tooltip-format": "Memory: {used:0.1f}GB / {total:0.1f}GB"
+  },
+
+
+  // ====================================================================================================
+  // Power profiles
+  // ====================================================================================================
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Profil: {profile}\nZdroj: {driver}",
+    "tooltip": true,
+    "format-icons": {
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    }
+  },
+
+
+  // ====================================================================================================
+  // Cava
+  // ====================================================================================================
+
+  "custom/cava": {
+    "format": "{}",
+    "exec": "cava -p ~/.config/cava/config_waybar | sed -u 's/;//g;s/0/ /g;s/1/ /g;s/2/▂/g;s/3/▃/g;s/4/▄/g;s/5/▅/g;s/6/▆/g;s/7/▇/g;s/8/█/g'"
+  },
+
+
+  // ====================================================================================================
+  // Idle inhibitor
+  // ====================================================================================================
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "tooltip": true,
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    }
+  }
 }
+
+
+// ====================================================================================================

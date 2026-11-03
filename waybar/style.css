@@ -1,11 +1,21 @@
+/* ==================================================================================================== */
+/* style.css */
+/* Waybar styling. Colors are imported from the generated colors.css. */
+/* ==================================================================================================== */
+
 @import "colors.css";
+
+
+/* ==================================================================================================== */
+/* Base */
+/* ==================================================================================================== */
+
 * {
     border: none;
     border-radius: 0;
     font-family: "JetBrains Mono", monospace;
     font-size: 13px;
     font-weight: 800;
-    /*text-transform: uppercase;  Všetko veľkým ako v NERV termináli */
 }
 
 window#waybar {
@@ -14,19 +24,33 @@ window#waybar {
     color: @color10;
 }
 
-/* Moduly - tu pridávame tie medzery */
-#cpu, #memory, #battery, #clock, #pulseaudio, #network, #tray, #power-profiles-daemon {
-    margin: 0 6px;      /* Medzera zvonku medzi modulmi */
-    padding: 0 12px;    /* Medzera vo vnútri modulu (text od okraja) */
-    background-color: @background; /* Veľmi tmavo červená pre efekt hĺbky */
-    border-left: 1px solid @color11; /* Deliaca čiara naľavo */
+
+/* ==================================================================================================== */
+/* Modules */
+/* ==================================================================================================== */
+
+#cpu, #memory, #battery, #clock, #pulseaudio, #network, #tray, #power-profiles-daemon, #idle_inhibitor {
+    margin: 0 6px;      /* Outer spacing between modules */
+    padding: 0 12px;    /* Inner padding (text from the edge) */
+    background-color: @background; /* Dark background for depth */
+    border-left: 1px solid @color11; /* Left divider line */
 }
 
+
+/* ==================================================================================================== */
+/* Clock */
+/* ==================================================================================================== */
+
 #clock {
-    color: @color15; /* Béžová zo screenshotu */
+    color: @color15;
     border-left: none;
     background-color: @color1;
 }
+
+
+/* ==================================================================================================== */
+/* Workspaces */
+/* ==================================================================================================== */
 
 #workspaces button {
     padding: 0 8px;
@@ -38,17 +62,45 @@ window#waybar {
     border-bottom: 2px solid @color9;
 }
 
+
+/* ==================================================================================================== */
+/* Tray */
+/* ==================================================================================================== */
+
 #tray {
     border-left: 1px solid @color9;
     margin-right: 10px;
 }
+
+
+/* ==================================================================================================== */
+/* Power profiles */
+/* ==================================================================================================== */
 
 #power-profiles-daemon {
     padding: 0 10px;
     color: @color9;
 }
 
+
+/* ==================================================================================================== */
+/* Cava */
+/* ==================================================================================================== */
+
 #custom-cava {
   color: @color11;
   letter-spacing: 2px;
 }
+
+
+/* ==================================================================================================== */
+/* Idle inhibitor */
+/* ==================================================================================================== */
+
+#idle_inhibitor {
+  padding: 0 10px;
+  color: @color9;
+}
+
+
+/* ==================================================================================================== */

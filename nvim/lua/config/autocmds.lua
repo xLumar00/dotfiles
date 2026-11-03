@@ -1,94 +1,16 @@
--- Autocmds are automatically loaded on the VeryLazy event
--- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
+-- ====================================================================================================
+-- autocmds.lua
+-- User autocommands.
+-- ====================================================================================================
+
+-- Autocmds are automatically loaded on the VeryLazy event.
+-- Default autocmds: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
 --
 -- Add any additional autocmds here
--- with `vim.api.nvim_create_autocmd`
+-- with `vim.api.nvim_create_autocmd`.
 --
--- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
+-- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults).
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
---===========================================================================
---OLD CONFIGURATION
---===========================================================================
--- local function make_transparent()
---   local groups = {
---     "Normal",
---     "NormalFloat",
---     "NormalNC",
---     "SignColumn",
---     "StatusLine",
---     "StatusLineNC",
---     "WinBar",
---     "WinBarNC",
---     "NeoTreeNormal",
---     "NeoTreeNormalNC",
---     "WhichKeyFloat",
---     "LualineNormal",
---     "LualineInactive",
---     "NeoTreeExpander",
---     "NeoTreeDirectoryIcon",
---     "NeoTreeDirectoryName",
---   }
---   for _, group in ipairs(groups) do
---     vim.api.nvim_set_hl(0, group, { bg = "none", ctermbg = "none" })
---   end
---
---   -- Oprava bledomodrej na tvoju cervenu pre ikony a kluce
---   vim.api.nvim_set_hl(0, "WhichKey", { fg = "red", ctermfg = "red" })
---   vim.api.nvim_set_hl(0, "WhichKeyGroup", { fg = "red", ctermfg = "red" })
---   vim.api.nvim_set_hl(0, "NeoTreeDirectoryName", { fg = "red", ctermfg = "red" })
---   vim.api.nvim_set_hl(0, "NeoTreeDirectoryIcon", { fg = "red", ctermfg = "red" })
---   vim.api.nvim_set_hl(0, "WhichKeyIcon", { fg = "red", ctermfg = "red" })
---   vim.api.nvim_set_hl(0, "Directory", { fg = "red", ctermfg = "red" })
--- end
---
--- make_transparent()
 
---===========================================================================
---NEW CONFIGURATION
---===========================================================================
--- local function set_custom_theme()
---   -- 1. Skupiny, ktoré chceme 100% priehľadné
---   local transparent_groups = {
---     "Normal",
---     "NormalFloat",
---     "NormalNC",
---     "SignColumn",
---     "StatusLine",
---     "StatusLineNC",
---     "WinBar",
---     "WinBarNC",
---     "NeoTreeNormal",
---     "NeoTreeNormalNC",
---     "WhichKeyFloat",
---     "SnacksNormal",
---   }
---   for _, group in ipairs(transparent_groups) do
---     vim.api.nvim_set_hl(0, group, { bg = "none", ctermbg = "none" })
---   end
---
---   -- 2. Nastavenie červených prvkov a rámikov
---   local red_highlights = {
---     "Directory",
---     "WhichKey",
---     "WhichKeyGroup",
---     "WhichKeyIcon",
---     "NeoTreeDirectoryName",
---     "NeoTreeDirectoryIcon",
---     "FloatBorder", -- Rámiky plávajúcich okien
---     "WinSeparator", -- Zvislé čiary rozdelenia obrazovky
---     "SnacksPickerBorder", -- Rámik prieskumníka Snacks
---   }
---   for _, group in ipairs(red_highlights) do
---     vim.api.nvim_set_hl(0, group, { fg = "red", ctermfg = "red", bg = "none" })
---   end
--- end
---
--- -- Zabezpečí, že sa farby aplikujú VŽDY pri načítaní akejkoľvek témy
--- vim.api.nvim_create_autocmd("ColorScheme", {
---   pattern = "*",
---   callback = set_custom_theme,
--- })
---
--- -- Spustenie pri štarte
--- set_custom_theme()
+-- ====================================================================================================

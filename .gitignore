@@ -1,0 +1,12 @@
+# OS / editor artifacts
+.DS_Store
+*~
+*.swp
+*.swo
+
+# Runtime and log files
+*.log
+*.pid
+
+# Hyprland assets
+hyprland_assets/

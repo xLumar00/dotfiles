@@ -1,3 +1,8 @@
+-- ====================================================================================================
+-- colorizer.lua
+-- Inline color previews for RGB, hex, and rgb() values.
+-- ====================================================================================================
+
 return {
   {
     "NvChad/nvim-colorizer.lua",
@@ -8,10 +13,13 @@ return {
         RGB = true,
         RRGGBB = true,
         names = false,
-        rgb_fn = true, -- Toto je dôležité pre tvoje rgb(######)
-        mode = "background", -- alebo "foreground"
-        always_update = true, -- Aktualizuje farbu hneď pri písaní
+        rgb_fn = true, -- Required for rgb(...) values.
+        mode = "background", -- Or "foreground".
+        always_update = true, -- Update the preview while typing.
       },
     },
   },
 }
+
+
+-- ====================================================================================================

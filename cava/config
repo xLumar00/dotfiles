@@ -1,3 +1,10 @@
+# ====================================================================================================
+# config_base
+# Static Cava settings; color_dis.sh appends the generated [color] block to config.
+# Edit this file for non-color settings.
+# ====================================================================================================
+
+
 ## Configuration file for CAVA.
 # Remove the ; to change parameters.
 
@@ -210,36 +217,6 @@ sleep_timer = 20000
 # show waveform instead of frequency spectrum, 1 = on, 0 = off
 ; waveform = 1
 
-[color]
-
-# Colors can be one of seven predefined: black, blue, cyan, green, magenta, red, white, yellow.
-# Or defined by hex code '#xxxxxx' (hex code must be within ''). User defined colors requires
-# a terminal that can change color definitions such as Gnome-terminal or rxvt.
-# default is to keep current terminal color
-; background = default
-; foreground = red
-
-# SDL and sdl_glsl only support hex code colors, these are the default:
-; background = '#111111'
-; foreground = '#33ffff'
-
-
-# Gradient mode, only hex defined colors are supported,
-# background must also be defined in hex or remain commented out. 1 = on, 0 = off.
-# You can define as many as 8 different colors. They range from bottom to top of screen
- gradient = 1
- gradient_count = 5
- gradient_color_1 = '#AAAAAA'
- gradient_color_2 = '#000000'
- gradient_color_3 = '#D48259'
- gradient_color_4 = '#D48259'
- gradient_color_5 = '#D48259'
-; gradient_color_6 = '#cc8033'
-; gradient_color_7 = '#cc5933'
-; gradient_color_8 = '#cc3333'
-
-
-
 [smoothing]
 
 # Percentage value for integral smoothing. Takes values from 0 - 100.
@@ -277,3 +254,13 @@ sleep_timer = 20000
 ; 3 = 1 # midtone
 ; 4 = 1
 ; 5 = 1 # treble
+
+[color]
+
+background = '#121212'
+foreground = '#D48259'
+gradient = 1
+gradient_count = 3
+gradient_color_1 = '#121212'
+gradient_color_2 = '#B86B43'
+gradient_color_3 = '#B86B43'

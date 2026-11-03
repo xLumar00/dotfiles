@@ -1,8 +1,18 @@
-# Použi vygenerovanú paletu
+# ====================================================================================================
+# starship_base.toml
+# Static Starship prompt configuration; generated colors are appended by color_dis.sh.
+# ====================================================================================================
+
+
+# ====================================================================================================
+# Prompt
+# ====================================================================================================
+
+# Use the generated palette.
 add_newline = false
 palette = "my_palette"
 
-# Formát promptu (Ostrý industriálny štýl)
+# Prompt format (sharp industrial style).
 format = """
 [ ](bg:color1)\
 [PRESTON❯ ](fg:color7 bg:color1)\
@@ -14,14 +24,32 @@ $git_status\
 [](fg:color1)\
 $character"""
 
+
+# ====================================================================================================
+# Directory
+# ====================================================================================================
+
 [directory]
-style = "fg:color15 bg:color1" # color15 je tvoja biela, color1 je tvoj akcent
+style = "fg:color15 bg:color1" # color15 is white; color1 is the accent
 format = "[$path ]($style)"
 truncation_length = 3
+
+
+# ====================================================================================================
+# Character
+# ====================================================================================================
 
 [character]
 success_symbol = "[ ❯](bold color9)"
 error_symbol = "[ ✖](bold color9)"
 
+
+# ====================================================================================================
+# Palette
+# ====================================================================================================
+
 [palettes.my_palette]
-# SCRIPT IMPORT COLORS HERE:
+# Generated palette is appended after this file by color_dis.sh.
+
+
+# ====================================================================================================
