@@ -1,0 +1,50 @@
+% crypto, hash, sha256
+
+# SHA-256 hash súboru (checksum) | sha256sum (SHA-256 kontrolný súčet), <file> (cesta k súboru)
+sha256sum <file>
+
+# SHA-256 hash textu bez nového riadku (echo) | echo (výpis), -n (no newline), "<text>" (text), | (pipe), sha256sum (SHA-256 hash)
+echo -n "<text>" | sha256sum
+
+# MD5 hash obsahu z URL (curl md5sum) | curl (stiahnutie), -s (silent = bez progress baru), '<url>' (URL), | (pipe), md5sum (MD5 hash)
+curl -s '<url>' | md5sum
+
+% crypto, cert, openssl
+
+# Zobraziť obsah X.509 certifikátu (openssl) | openssl x509 (X.509), -in (input file), <cert_crt> (certifikát), -text (čitateľný výpis)
+openssl x509 -in <cert_crt> -text
+
+# Self-signed CA certifikát + kľúč (openssl) | openssl req, -x509 (self-signed), -newkey rsa:4096, -nodes (no DES = bez hesla), -keyout (kľúč), -out (cert), -days (platnosť)
+openssl req -x509 -newkey rsa:4096 -nodes -keyout <ca_key> -out <ca_crt> -days <days>
+
+# Vygenerovať RSA kľúč (1. krok genrsa) | openssl genrsa (RSA kľúč), -out (výstupný súbor), <key_file> (napr. d.key), <bits> (dĺžka napr. 2048)
+openssl genrsa -out <key_file> <bits>
+
+# Vytvoriť CSR žiadosť z kľúča (2. krok req) | openssl req (Certificate Signing Request), -new (nová žiadosť), -key (kľúč), -out (CSR súbor), <req_csr> (napr. d.csr)
+openssl req -new -key <key_file> -out <req_csr>
+
+# Podpísať CSR vlastnou CA (3. krok x509) | openssl x509, -req (vstup CSR), -in (CSR), -CA (CA cert), -CAkey (CA kľúč), -out (výstup cert), -CAcreateserial (sériové číslo)
+openssl x509 -req -in <req_csr> -CA <ca_crt> -CAkey <ca_key> -out <cert_crt> -CAcreateserial
+
+# Aktivovať zmeny CA certifikátov (update-ca) | update-ca-trust (aktivuje certifikáty v /etc/pki/ca-trust/source/anchors|blacklist/)
+update-ca-trust
+
+# Vypísať dôveryhodné CA certifikáty (trust) | trust (správa trust store), list (zoznam dôveryhodných CA)
+trust list
+
+# Overiť HTTPS s vlastnou CA (curl --cacert) | curl (HTTP klient), --cacert (vlastná CA autorita), <ca_crt> (súbor CA), <url> (HTTPS adresa)
+curl --cacert <ca_crt> <url>
+
+# Zmeniť Crypto Policy (LEGACY/DEFAULT/FUTURE) | update-crypto-policies (systémová crypto politika), --set (nastaviť), <policy> (LEGACY / DEFAULT / FUTURE)
+update-crypto-policies --set <policy>
+
+% ssh, key, passwd
+
+# Vygenerovať SSH kľúčový pár (ssh-keygen) | ssh-keygen (generátor SSH kľúčov), -t (type: rsa/ecdsa), <type> (typ), -b (bits: 4096), <bits> (dĺžka)
+ssh-keygen -t <type> -b <bits>
+
+# Nahrať verejný SSH kľúč na server (copy-id) | ssh-copy-id (pridá do ~/.ssh/authorized_keys na serveri), <user> (používateľ), @ (na), <host> (server)
+ssh-copy-id <user>@<host>
+
+# Zamknúť heslové prihlásenie (passwd -l lock) | passwd (heslá), -l (lock = zamkne heslo v /etc/shadow, SSH kľúč funguje), <user> (používateľ)
+passwd -l <user>

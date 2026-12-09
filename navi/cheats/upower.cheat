@@ -1,0 +1,7 @@
+% upower, battery, power, hardware
+
+# Všeobecný prehľad BAT (batérie) | -i (show-info), $() (výstup príkazu), -e (enumerate), | (pipe), grep (filter), BAT (battery)
+upower -i $(upower -e | grep BAT)
+
+# Zobrazí aktuálny stav a príkon (W) nabíjania batérie | -i (show-info), $() (výstup príkazu), -e (enumerate), | (pipe), grep (filter), BAT (battery), -E (extended-regexp), "state|energy-rate" (stav ALEBO výkon W)
+upower -i $(upower -e | grep BAT) | grep -E "state|energy-rate"

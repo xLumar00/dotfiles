@@ -1,0 +1,39 @@
+% rpm, package
+
+# Balíček vlastniaci súbor (query file) | rpm (RPM manager), -q (query), -f (file = podľa súboru), <file_path> (napr. /usr/bin/base64)
+rpm -qf <file_path>
+
+# Info o balíčku (query info, URL, licencia) | rpm (RPM manager), -q (query), -i (info), <package> (balíček)
+rpm -qi <package>
+
+# Všetky nainštalované balíčky (query all) | rpm (RPM manager), -q (query), -a (all = všetky)
+rpm -qa
+
+# Súbory v nainštalovanom balíčku (query list) | rpm (RPM manager), -q (query), -l (list = súbory), <package> (balíček)
+rpm -ql <package>
+
+# Súbory v lokálnom .rpm súbore (query list) | rpm (RPM manager), -q (query), -l (list), -p (package file = lokálny .rpm), <rpm_file> (súbor)
+rpm -qlp <rpm_file>
+
+# Čo balíček vyžaduje (query requires) | rpm (RPM manager), -q (query), --requires (závislosti), <package> (balíček)
+rpm -q --requires <package>
+
+# Čo balíček poskytuje (query provides) | rpm (RPM manager), -q (query), --provides (symboly), <package> (balíček)
+rpm -q --provides <package>
+
+# Overiť checksum a GPG podpis .rpm (verify) | rpm (RPM manager), -K (check signature = podpis), -v (verbose), <rpm_file> (súbor .rpm)
+rpm -Kv <rpm_file>
+
+# Importovať GPG kľúč repa do RPM (import) | sudo (root), rpm (RPM manager), --import (pridať kľúč), <gpg_key_path> (napr. /etc/pki/rpm-gpg/kluc)
+sudo rpm --import <gpg_key_path>
+
+% rpm, repo, build
+
+# Metadáta lokálneho repa (createrepo_c) | createrepo_c (vygeneruje repodata/), <repo_dir> (adresár s .rpm)
+createrepo_c <repo_dir>
+
+# Lokálna kópia HTTP(S) repa (reposync) | reposync (synchronizácia repa), -p (download path), <dest_dir> (cieľ), --repoid= (ID repa), <repo_id> (názov)
+reposync -p <dest_dir> --repoid=<repo_id>
+
+# Zostaviť binárny RPM zo spec (rpmbuild) | rpmbuild (build RPM), -bb (build binary = binárny RPM), <spec_file> (súbor .spec)
+rpmbuild -bb <spec_file>

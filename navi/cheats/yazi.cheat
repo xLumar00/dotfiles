@@ -1,0 +1,55 @@
+% yazi
+
+# Spustiť shell príkaz na pozadí | : (non-blocking, neblokuje Yazi UI)
+: <command> "$@"
+
+# Spustiť shell príkaz v popredí | ; (blocking, počká na dokončenie)
+; <command> "$@"
+
+# Vytlačiť vybrané súbory cez CUPS priamo z Yazi
+: lp "$@"
+
+# Otvoriť súbor v Neovime v popredí
+; nvim "$@"
+
+# Vytvoriť súbor alebo priečinok (priečinok končí lomkou /) | a (create)
+a
+
+# Premenovať súbor alebo priečinok | r (rename)
+r
+
+# Označiť / odznačiť jeden súbor | Space (toggle selection)
+<Space>
+
+# Vizuálny výber viacerých súborov pod sebou | v (visual mode)
+v
+
+# Prepnúť zobrazenie skrytých súborov | . (dotfiles toggle)
+.
+
+# Rýchly skok do priečinka cez integráciu Zoxide | z (jump)
+z <folder>
+
+# Vyhľadať súbor v aktuálnom strome cez fzf filter | f (find)
+f <pattern>
+
+# Skopírovať absolútnu cestu k súboru do schránky | y p (yank path)
+yp
+
+# Skopírovať iba názov súboru do schránky | y n (yank name)
+yn
+
+# Skopírovať vybrané súbory do schránky (Yank) | y y
+yy
+
+# Vystrihnúť vybrané súbory (Cut) | x
+x
+
+# Vložiť súbory zo schránky (Paste) | p
+p
+
+# Presunúť súbor do systémového koša | d (trash)
+d
+
+# Trvalé zmazanie súboru bez koša | D (hard delete)
+D

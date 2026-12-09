@@ -39,7 +39,7 @@ require("lazy").setup({
     -- Keep version=false because many plugins with version support have outdated releases.
     version = false, -- Always use the latest git commit.
   },
-  install = { colorscheme = { "honeywell" } },
+  install = { colorscheme = { "alduin" } },
   checker = {
     enabled = true, -- Check for plugin updates periodically.
     notify = false, -- Do not notify on update.

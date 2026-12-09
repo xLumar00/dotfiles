@@ -1,0 +1,85 @@
+% network, ip, route
+
+# Rozhrania a IP adresy (ip addr show) | ip (iproute2), a (skratka pre addr show)
+ip a
+
+# Iba sieťové rozhrania L2 / MAC (ip link) | ip (iproute2), link (skratka pre link show)
+ip link
+
+# Smerovacia tabuľka / gateway (ip route) | ip (iproute2), route (skratka pre route show)
+ip route
+
+# Konkrétna trasa pre IP (ip route get) | ip (iproute2), route (smerovanie), get (trasa pre cieľ), <ip> (napr. 1.1.1.1)
+ip route get <ip>
+
+# ARP tabuľka L2 susedov (ip neigh) | ip (iproute2), neigh (neighbors = náhrada za arp)
+ip neigh
+
+# Pridať dummy rozhranie (ip link add) | ip (iproute2), link add (pridať rozhranie), <name> (napr. d0), type dummy (virtuálne rozhranie)
+ip link add <name> type dummy
+
+# Pridať IP adresu na rozhranie (ip addr add) | ip (iproute2), addr add (pridať IP), <ip_cidr> (napr. 10.20.30.40/32), dev (device), <iface> (napr. d0)
+ip addr add <ip_cidr> dev <iface>
+
+# Zapnúť sieťové rozhranie (ip link set up) | ip (iproute2), link set (nastaviť), <iface> (napr. d0), up (aktivovať)
+ip link set <iface> up
+
+# Vytvoriť sieťový namespace (ip netns add) | ip (iproute2), netns (network namespace), add (pridať), <ns_name> (napr. ns1)
+ip netns add <ns_name>
+
+% network, port, ss, nc
+
+# Počúvajúce TCP porty + procesy + SELinux (ss) | ss (socket statistics), -l (listen), -t (TCP), -n (numeric), -p (process), -Z (SELinux)
+ss -ltnpZ
+
+# Test dostupnosti a straty paketov (ping) | ping (ICMP echo), -c (count = počet), <count> (napr. 10), <host> (napr. redhat.com)
+ping -c <count> <host>
+
+# Trasa paketov cez ICMP (traceroute) | traceroute (trasa, * = strata), -I (ICMP), <host> (napr. redhat.com)
+traceroute -I <host>
+
+# Netcat server – počúvať na IP a porte (nc -l) | nc (netcat), -l (listen = server), <ip> (IP), <port> (port)
+nc -l <ip> <port>
+
+# Netcat klient – pripojiť na IP a port (nc) | nc (netcat), <ip> (cieľová IP), <port> (cieľový port)
+nc <ip> <port>
+
+# Pridať usera do skupiny wireshark (usermod) | usermod (upraviť usera), -a (append), -G (group), wireshark (skupina), <user> (používateľ)
+usermod -aG wireshark <user>
+
+# Povoliť spúšťanie dumpcap pre Wireshark (chmod) | chmod (oprávnenia), o (others), + (pridať), x (execute), /usr/bin/dumpcap (binárka)
+chmod o+x /usr/bin/dumpcap
+
+# Zoznam dostupných Wi-Fi sietí (nmcli wifi) | nmcli (NetworkManager CLI), device (zariadenia), wifi (Wi-Fi), list (zoznam)
+nmcli device wifi list
+
+% dns, host, resolvectl
+
+# DNS dotaz na /etc/resolv.conf (host) | host (DNS lookup, ignoruje /etc/hosts), <domain> (napr. redhat.com)
+host <domain>
+
+# Zobraziť lokálnu DNS cache (resolvectl) | resolvectl (systemd-resolved CLI), show-cache (obsah DNS cache)
+resolvectl show-cache
+
+# Vyčistiť lokálnu DNS cache (flush-caches) | resolvectl (systemd-resolved CLI), flush-caches (vyprázdniť DNS cache)
+resolvectl flush-caches
+
+% firewall, nft
+
+# Firewall nft: vypísať všetky pravidlá (list) | nft (nftables), list ruleset (výpis celej sady pravidiel)
+nft list ruleset
+
+# Firewall nft: zmazať všetky pravidlá (flush) | nft (nftables), flush ruleset (vyprázdniť všetky pravidlá)
+nft flush ruleset
+
+# Firewall nft: záloha pravidiel do súboru | nft (nftables), list ruleset (výpis), > (zápis do súboru), <backup_file> (súbor zálohy)
+nft list ruleset > <backup_file>
+
+# Firewall nft: obnova pravidiel zo súboru (-f) | nft (nftables), -f (file = načítať pravidlá zo súboru), <backup_file> (súbor zálohy)
+nft -f <backup_file>
+
+# Firewall nft: tabuľka s handle číslami (-a) | nft (nftables), -a (handle = zobrazí ID pravidiel), list table (výpis tabuľky), <table_name> (tabuľka)
+nft -a list table <table_name>
+
+# Firewall nft: zmazať 1 pravidlo (delete rule) | nft (nftables), delete rule (zmazať), <table_name> (tabuľka), <chain_name> (reťazec), handle (ID), <handle_id> (číslo)
+nft delete rule <table_name> <chain_name> handle <handle_id>

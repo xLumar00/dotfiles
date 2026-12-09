@@ -1,0 +1,19 @@
+% ncdu, disk, cleanup, ncdu, storage
+
+# Analyzovať domovský priečinok (~), bez preskakovania na iné disky
+ncdu -x ~
+
+# Analyzovať celý root (systém) s právami roota
+sudo ncdu -x /
+
+# Analyzovať konkrétny priečinok s tmavou témou
+ncdu --color dark <cesta>
+
+# Analyzovať priečinok s vynechaním špecifických priečinkov (napr. .git, node_modules)
+ncdu --exclude "<nazov_priecinka>" <cesta>
+
+# Uložiť výsledok skenovania do súboru (pre neskoršie prezeranie bez čakania)
+ncdu -o <subor.json> <cesta>
+
+# Načítať predtým uložený súbor s analýzou
+ncdu -f <subor.json>

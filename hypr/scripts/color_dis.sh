@@ -2,7 +2,7 @@
 
 # ====================================================================================================
 # color_dis.sh
-# Generate application color files from hypr/colors.conf.
+# Generate application color files from hypr/lua/colors.lua.
 # ====================================================================================================
 
 # ====================================================================================================
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-SOURCE="${1:-$HOME/.config/hypr/colors.conf}"
+SOURCE="${1:-$HOME/.config/hypr/lua/colors.lua}"
 
 [ -r "$SOURCE" ] || {
   echo "Source not found: $SOURCE" >&2
@@ -88,17 +88,21 @@ declare -A RGB=()
 declare -A RGBA=()
 ORDER=()
 
+RE_HEX='^[[:space:]]*([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*["'\'']rgb\(([0-9A-Fa-f]{6})\)["'\'']'
+RE_DEC='^[[:space:]]*([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*["'\'']rgb\(([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9]+)\)["'\'']'
+RE_RGBA='^[[:space:]]*([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*["'\'']rgba\(([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9.]+)\)["'\'']'
+
 while IFS= read -r line || [ -n "$line" ]; do
-  if [[ "$line" =~ ^\$([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*rgb\(([0-9A-Fa-f]{6})\) ]]; then
+  if [[ "$line" =~ $RE_HEX ]]; then
     name="${BASH_REMATCH[1]}"
     RGB["$name"]="${BASH_REMATCH[2]^^}"
     ORDER+=("$name")
-  elif [[ "$line" =~ ^\$([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*rgb\(([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9]+)\) ]]; then
+  elif [[ "$line" =~ $RE_DEC ]]; then
     name="${BASH_REMATCH[1]}"
     printf -v value '%02X%02X%02X' "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[4]}"
     RGB["$name"]="$value"
     ORDER+=("$name")
-  elif [[ "$line" =~ ^\$([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*rgba\(([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9.]+)\) ]]; then
+  elif [[ "$line" =~ $RE_RGBA ]]; then
     name="${BASH_REMATCH[1]}"
     RGBA["$name"]="${BASH_REMATCH[2]}, ${BASH_REMATCH[3]}, ${BASH_REMATCH[4]}, ${BASH_REMATCH[5]}"
     ORDER+=("$name")
@@ -108,14 +112,14 @@ done <"$SOURCE"
 [ ${#ORDER[@]} -gt 0 ] || die "no colors parsed from $SOURCE"
 
 for key in background foreground selection_background selection_foreground cursor cursor_text_color url_color surface surface_alt; do
-  [ -n "${RGB[$key]:-}" ] || die "missing rgb token: \$$key"
+  [ -n "${RGB[$key]:-}" ] || die "missing rgb token: $key"
 done
 
 for i in {0..15}; do
-  [ -n "${RGB[color$i]:-}" ] || die "missing rgb token: \$color$i"
+  [ -n "${RGB[color$i]:-}" ] || die "missing rgb token: color$i"
 done
 
-[ -n "${RGBA[semi_transparent]:-}" ] || die "missing rgba token: \$semi_transparent"
+[ -n "${RGBA[semi_transparent]:-}" ] || die "missing rgba token: semi_transparent"
 
 PALETTE_KEYS=(background foreground selection_background selection_foreground cursor cursor_text_color url_color)
 for i in {0..15}; do
@@ -384,8 +388,7 @@ emit_fastfetch >"$STAGE_TMP"
 commit_files
 
 if command -v hyprctl >/dev/null 2>&1; then
-  hyprctl keyword general:col.active_border "rgb(${RGB[color11]})" >/dev/null 2>&1 || true
-  hyprctl keyword general:col.inactive_border "rgb(${RGB[color11]})" >/dev/null 2>&1 || true
+  hyprctl eval "hl.config({ general = { col = { active_border = \"rgb(${RGB[color11]})\", inactive_border = \"rgb(${RGB[color11]})\" } } })" >/dev/null 2>&1 || true
 fi
 
 if pgrep -x waybar >/dev/null 2>&1; then

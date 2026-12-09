@@ -1,0 +1,10 @@
+% system, kernel, ps
+
+# Overiť validitu Kickstart súboru (ksvalidator) | ksvalidator (ks = kickstart + validator), <kickstart_cfg> (napr. anaconda-ks.cfg)
+ksvalidator <kickstart_cfg>
+
+# Zistiť verziu Linuxového jadra (uname -rv) | uname (Unix name), -r (kernel release), -v (kernel version)
+uname -rv
+
+# Strom procesov s PID a SELinux (pstree -pZ) | pstree (process tree), -p (PIDs), -Z (SELinux kontext)
+pstree -pZ

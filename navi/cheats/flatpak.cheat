@@ -1,0 +1,25 @@
+% flatpak, package
+
+# Zoznam nainštalovaných aplikácií: --app (vynechá zdieľané knižnice/runtimy a ukáže len spustiteľné appky)
+flatpak list --app
+
+# Aktualizácia všetkých Flatpak balíčkov a ich runtimov
+flatpak update
+
+# Inštalácia aplikácie z repozitára Flathub
+flatpak install flathub <app_id>
+
+# Spustenie aplikácie v sandboxe podľa jej ID (napr. com.brave.Browser)
+flatpak run <app_id>
+
+# Odstránenie aplikácie vrátane používateľských dát: --delete-data (zmaže aj lokálne konfigy z ~/.var/app/)
+flatpak uninstall --delete-data <app_id>
+
+# Odstránenie starých nepoužívaných knižníc/runtimov: --unused (uvoľní miesto na disku)
+flatpak uninstall --unused
+
+# Vyhľadanie aplikácie na Flathube podľa názvu
+flatpak search <query>
+
+# Správa oprávnení aplikácie (zariadenia, súbory, sieť): info --show-permissions
+flatpak info --show-permissions <app_id>

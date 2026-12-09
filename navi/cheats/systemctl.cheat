@@ -1,0 +1,81 @@
+% systemctl, service
+
+# Stav služby (status) | systemctl (system control), status (stav), <service> (služba napr. httpd)
+systemctl status <service>
+
+# Zlyhané služby (failed) | systemctl (system control), --failed (len zlyhané unity)
+systemctl --failed
+
+# Aktívne bežiace služby (running) | systemctl (system control), list-units (zoznam), --type=service (služby), --state=running (bežiace)
+systemctl list-units --type=service --state=running
+
+# Unity podľa typu (timer, socket, mount...) | systemctl (system control), list-units (zoznam), --type= (typ unitu), <type> (typ napr. timer)
+systemctl list-units --type=<type>
+
+# Spustiť službu teraz (start runtime) | sudo (root), systemctl (system control), start (spustiť), <service> (služba)
+sudo systemctl start <service>
+
+# Zastaviť službu teraz (stop runtime) | sudo (root), systemctl (system control), stop (zastaviť), <service> (služba)
+sudo systemctl stop <service>
+
+# Reštartovať službu (restart) | sudo (root), systemctl (system control), restart (reštartovať), <service> (služba)
+sudo systemctl restart <service>
+
+# Znova načítať config služby (reload) | sudo (root), systemctl (system control), reload (bez reštartu), <service> (služba)
+sudo systemctl reload <service>
+
+# Povoliť službu po boote (enable) | sudo (root), systemctl (system control), enable (spúšťať po boote), <service> (služba)
+sudo systemctl enable <service>
+
+# Zakázať službu po boote (disable) | sudo (root), systemctl (system control), disable (nespúšťať po boote), <service> (služba)
+sudo systemctl disable <service>
+
+# Zablokovať službu úplne (mask) | sudo (root), systemctl (system control), mask (odkaz na /dev/null), <service> (služba)
+sudo systemctl mask <service>
+
+# Povoliť po boote a ihneď spustiť (enable) | sudo (root), systemctl (system control), enable (po boote), --now (ihneď spustiť), <service> (služba)
+sudo systemctl enable --now <service>
+
+# Zakázať po boote a ihneď zastaviť (disable) | sudo (root), systemctl (system control), disable (po boote), --now (ihneď zastaviť), <service> (služba)
+sudo systemctl disable --now <service>
+
+# Stav používateľskej služby (user status) | systemctl (system control), --user (používateľská relácia), status (stav), <user_service> (služba)
+systemctl --user status <user_service>
+
+% systemd, unit, boot
+
+# Predvolený cieľ bootu (get-default target) | systemctl (system control), get-default (aktuálny boot target)
+systemctl get-default
+
+# Nastaviť cieľ bootu (set-default target) | sudo (root), systemctl (system control), set-default (cieľ), <target> (multi-user.target / graphical.target)
+sudo systemctl set-default <target>
+
+# Upraviť unit drop-in snippetom (edit) | sudo (root), systemctl (system control), edit (drop-in v /etc/systemd/system/<service>.d/), <service> (služba)
+sudo systemctl edit <service>
+
+# Upraviť celý unit súbor (edit --full) | sudo (root), systemctl (system control), edit (upraviť), --full (celý súbor), <service> (služba)
+sudo systemctl edit --full <service>
+
+# Efektívny obsah unitu + drop-iny (cat) | systemctl (system control), cat (výpis vendor + drop-in), <service> (služba)
+systemctl cat <service>
+
+# Zrušiť zmeny unitu na pôvodný (revert) | sudo (root), systemctl (system control), revert (vrátiť vendor súbor), <service> (služba)
+sudo systemctl revert <service>
+
+# Znova načítať unit súbory (daemon-reload) | sudo (root), systemctl (system control), daemon-reload (znovunačítať zmenené unity a system.conf)
+sudo systemctl daemon-reload
+
+# Strom závislostí služby (dependencies) | systemctl (system control), list-dependencies (závislosti), <service> (služba napr. sshd)
+systemctl list-dependencies <service>
+
+# Spätné závislosti služby (reverse deps) | systemctl (system control), list-dependencies (závislosti), --reverse (kto závisí od nej), <service> (služba)
+systemctl list-dependencies --reverse <service>
+
+# Poradie štartu služby (after/before deps) | systemctl (system control), list-dependencies (závislosti), --after (po čom; príp. --before), <service> (služba)
+systemctl list-dependencies --after <service>
+
+# Strom cgroups (systemd-cgls) | systemd-cgls (cg = cgroup, ls = list)
+systemd-cgls
+
+# Živá spotreba zdrojov cgroups (cgtop) | systemd-cgtop (cg = cgroup, top = aktuálna záťaž)
+systemd-cgtop

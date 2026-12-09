@@ -1,0 +1,84 @@
+% ps, process
+
+# Výpis všetkých procesov BSD štýlom: a (all with tty - procesy s terminálom), u (user-oriented - pridá stĺpce používateľ, %CPU, %MEM), x (without tty - démoni a procesy na pozadí)
+ps aux
+
+# Výpis procesov POSIX štýlom: -e (every - všetky procesy), -f (full-format - zobrazí PID, PPID rodiča a celé argumenty)
+ps -ef
+
+# Zobraziť top 10 procesov podľa RAM: --sort=-%mem (zoradenie zostupne - od najväčšieho)
+ps aux --sort=-%mem | head -n 10
+
+# Zobraziť top 10 procesov podľa CPU: --sort=-%cpu (zoradenie zostupne)
+ps aux --sort=-%cpu | head -n 10
+
+# Filtrovať procesy podľa používateľa: -u (user - filter na meno používateľa)
+ps -u <user>
+
+# Zobraziť stromovú štruktúru procesov (rodič -> potomok): -H (hierarchy - hierarchické odsadenie)
+ps -ef -H
+
+# Rýchle zistenie PID podľa mena procesu: -l (list-name - vypíše PID spolu s názvom programu)
+pgrep -l <process_name>
+
+2. dnf.cheat
+
+% dnf, fedora, package
+
+# Aktualizácia systému: --refresh (vynúti okamžité stiahnutie čerstvých metadát z repozitárov)
+sudo dnf upgrade --refresh
+
+# Inštalácia balíčka
+sudo dnf install <package>
+
+# Odstránenie balíčka
+sudo dnf remove <package>
+
+# Vyčistenie nepotrebných závislostí: autoremove (zmaže balíčky nainštalované ako závislosti, ktoré už nič nepotrebuje)
+sudo dnf autoremove
+
+# Hľadanie balíčka podľa názvu a popisu
+dnf search <query>
+
+# Podrobné informácie o balíčku (licencia, repozitár, verzia, veľkosť)
+dnf info <package>
+
+# Zoznam iba manuálne nainštalovaných balíčkov používateľom: --userinstalled (vyfiltruje systémové závislosti)
+dnf repoquery --userinstalled
+
+# Zistenie, ktorý balíček poskytuje daný súbor/binárku: provides (hľadá balíček podľa cesty k súboru)
+dnf provides <file_path>
+
+# Zobraziť históriu DNF transakcií (inštalácií a updatov)
+dnf history list
+
+# Vrátenie transakcie späť: undo (odvráti zmeny zadaného ID transakcie)
+sudo dnf history undo <transaction_id>
+
+3. flatpak.cheat
+
+% flatpak, sandbox, package
+
+# Zoznam nainštalovaných aplikácií: --app (vynechá zdieľané knižnice/runtimy a ukáže len spustiteľné appky)
+flatpak list --app
+
+# Aktualizácia všetkých Flatpak balíčkov a ich runtimov
+flatpak update
+
+# Inštalácia aplikácie z repozitára Flathub
+flatpak install flathub <app_id>
+
+# Spustenie aplikácie v sandboxe podľa jej ID (napr. com.brave.Browser)
+flatpak run <app_id>
+
+# Odstránenie aplikácie vrátane používateľských dát: --delete-data (zmaže aj lokálne konfigy z ~/.var/app/)
+flatpak uninstall --delete-data <app_id>
+
+# Odstránenie starých nepoužívaných knižníc/runtimov: --unused (uvoľní miesto na disku)
+flatpak uninstall --unused
+
+# Vyhľadanie aplikácie na Flathube podľa názvu
+flatpak search <query>
+
+# Správa oprávnení aplikácie (zariadenia, súbory, sieť): info --show-permissions
+flatpak info --show-permissions <app_id>

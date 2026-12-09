@@ -1,0 +1,35 @@
+% lp
+
+# Tlačiť súbor na predvolenú tlačiareň
+lp <file>
+
+# Tlačiť na konkrétnu tlačiareň | -d (destination)
+lp -d <printer> <file>
+
+# Tlačiť viac kópií | -n (number of copies)
+lp -n <copies> <file>
+
+# Tlačiť iba vybrané strany (napr. 1-5, 8) | -P (page range)
+lp -P <page_range> <file>
+
+# Obojstranná tlač (duplex) | -o (option: two-sided-long-edge)
+lp -o sides=two-sided-long-edge <file>
+
+# Tlač na šírku | -o (option: landscape)
+lp -o landscape <file>
+
+# Zoznam tlačiarní a predvolená | -p (printers), -d (default)
+lpstat -p -d
+
+# Zoznam aktívnych tlačových úloh vo fronte | -o (output queue)
+lpstat -o
+
+# Zrušiť tlačovú úlohu podľa ID (napr. Canon-42)
+cancel <job_id>
+
+# Zrušiť všetky čakajúce úlohy na tlačiarni | -a (all)
+cancel -a <printer>
+
+# Nastaviť predvolenú tlačiareň pre systém | -d (default)
+lpoptions -d <printer>
+

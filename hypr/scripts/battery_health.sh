@@ -6,11 +6,14 @@
 # ====================================================================================================
 
 # Log file and battery device.
-LOG_DIR="$HOME/logs"
+LOG_DIR="$HOME/.config/admin/logs"
 FILE="$LOG_DIR/battery_health.csv"
 BAT="$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)"
 
-[ -n "$BAT" ] || { echo "No battery found." >&2; exit 1; }
+[ -n "$BAT" ] || {
+  echo "No battery found." >&2
+  exit 1
+}
 
 # Select the available capacity interface.
 if [ -r "$BAT/energy_full" ]; then
@@ -36,6 +39,5 @@ mkdir -p "$LOG_DIR" || exit 1
 printf '%s,%s,%s,%s,%s,%s\n' "$(date +'%Y-%m-%d %H:%M:%S')" "$HEALTH" "$CHARGE" "$FULL" "$DESIGN" "$UNIT" >>"$FILE"
 
 echo "$HEALTH% health, $CHARGE% charge -> $FILE"
-
 
 # ====================================================================================================

@@ -45,7 +45,7 @@ EOF
 if [ "$1" = "off" ]; then
   CURRENT="$(hyprctl getoption decoration:screen_shader -j | jq -r '.str')"
   if [ "$CURRENT" = "$SHADER" ]; then
-    hyprctl keyword decoration:screen_shader "$BLANK" >/dev/null
+    hyprctl eval "hl.config({ decoration = { screen_shader = \"$BLANK\" } })" >/dev/null
   fi
   if [ -f "$STATE" ]; then
     read -r OLD_BL OLD_KBD <"$STATE"
@@ -117,7 +117,7 @@ void main() {
 }
 EOF
 
-hyprctl keyword decoration:screen_shader "$SHADER" >/dev/null
+hyprctl eval "hl.config({ decoration = { screen_shader = \"$SHADER\" } })" >/dev/null
 notify-send "Cozy mode" "Brightness ${BRIGHTNESS}%, warmth ${WARMTH}%"
 
 

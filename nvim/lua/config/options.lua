@@ -3,11 +3,20 @@
 -- User Neovim options loaded before lazy.nvim starts.
 -- ====================================================================================================
 
--- Options are automatically loaded before lazy.nvim startup.
--- Default options: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
--- Add any additional options here.
-vim.opt.termguicolors = true
+-- Lines are numbered from start of a file and not from the cursor position.
 vim.opt.relativenumber = false
 
+-- Disable Copilot popup completion source (use inline ghost text instead).
+vim.g.ai_cmp = false
 
+-- Minimap (mini.map) enabled and opened by default for file buffers.
+vim.g.minimap_auto_start = true
+
+-- Map XAML and Avalonia XAML (.axaml) extensions to XML.
+vim.filetype.add({
+  extension = {
+    xaml = "xml",
+    axaml = "xml",
+  },
+})
 -- ====================================================================================================

@@ -1,0 +1,79 @@
+% selinux, mode, rezim
+
+# Aktuálny režim SELinuxu (getenforce) | getenforce (Enforcing / Permissive / Disabled)
+getenforce
+
+# Detailný stav SELinuxu (sestatus) | sestatus (režim, politika, config súbor)
+sestatus
+
+# Prepnúť SELinux na Enforcing (setenforce 1) | setenforce (zmena za behu do reštartu), 1 (Enforcing = vynucovanie)
+setenforce 1
+
+# Prepnúť SELinux na Permissive (setenforce 0) | setenforce (zmena za behu do reštartu), 0 (Permissive = len logovanie)
+setenforce 0
+
+# Vynútiť relabel celého FS pri boote (reboot) | touch (vytvorí súbor), /.autorelabel (spúšťač relabelu), ; (potom), reboot (reštart)
+touch /.autorelabel; reboot
+
+% selinux, context
+
+# SELinux kontext súboru/adresára (ls -Z) | ls (list), -Z (SELinux kontext), <path> (napr. /etc/passwd)
+ls -Z <path>
+
+# SELinux kontext môjho používateľa (id -Z) | id (identita usera), -Z (SELinux kontext)
+id -Z
+
+# Predvolený kontext podľa politiky (matchpathcon) | matchpathcon (aký kontext MÁ cesta mať), <path> (napr. /var/spool/mail/root)
+matchpathcon <path>
+
+# Obnoviť predvolený kontext (restorecon -Rv) | restorecon (restore context), -R (recursive), -v (verbose), <path> (napr. /web)
+restorecon -Rv <path>
+
+# Kontrola kontextu bez zmeny (restorecon -n) | restorecon (restore context), -R (recursive), -v (verbose), -n (no change = dry-run), <path> (cesta)
+restorecon -Rvn <path>
+
+# Zmeniť kontext dočasne (chcon -t) | chcon (change context, neprežije restorecon), -t (type), <selinux_type> (napr. httpd_sys_content_t), <path> (cesta)
+chcon -t <selinux_type> <path>
+
+# Zmeniť kontext trvalo v politike (semanage) | semanage fcontext (file context), -a (add), -t (type), <selinux_type> (typ), "<path_regex>" (napr. /web(/.*)?) -> potom restorecon -Rv
+semanage fcontext -a -t <selinux_type> "<path_regex>"
+
+% selinux, bool, port
+
+# Vypísať všetky SELinux booleany (getsebool) | getsebool (SELinux booleany), -a (all = všetky)
+getsebool -a
+
+# Iba lokálne zmenené booleany (semanage -C) | semanage boolean (booleany), -l (list), -C (local customizations = len lokálne zmeny)
+semanage boolean -l -C
+
+# Zmeniť boolean trvalo (setsebool -P) | setsebool (nastaviť boolean), -P (persistent = prežije reboot), <boolean_name> (názov), <on_or_off> (on/off)
+setsebool -P <boolean_name> <on_or_off>
+
+# Porty priradené SELinux typom (semanage port) | semanage port (SELinux porty), -l (list; doplň | grep <typ>)
+semanage port -l
+
+# Zoznam SELinux userov RBAC (semanage user) | semanage user (SELinux používatelia), -l (list)
+semanage user -l
+
+# Mapovanie Linux loginov na SELinux (login) | semanage login (mapovanie loginov), -l (list)
+semanage login -l
+
+% selinux, avc, audit
+
+# Nedávne AVC zamietnutia v audite (ausearch) | ausearch (audit search), -m (message = avc), -ts (time start = recent), -sv (success = no/zamietnuté)
+ausearch -m avc -ts recent -sv no
+
+# Hľadať allow pravidlá v politike (sesearch) | sesearch (policy search), -A (--allow), -s (source), <source_type> (napr. httpd_t), -t (target), <target_type> (etc_t), -p (permission), <permission> (read)
+sesearch -A -s <source_type> -t <target_type> -p <permission>
+
+# Vygenerovať modul z AVC zamietnutí (audit2allow) | audit2allow (prevod zamietnutých AVC logov na allow pravidlá)
+audit2allow
+
+# Vysvetliť príčinu AVC zamietnutia (audit2why) | audit2why (vysvetlí, prečo SELinux prístup zamietol)
+audit2why
+
+# Vypísať nainštalované SELinux moduly (semodule) | semodule (správa modulov), -l (list = zoznam modulov)
+semodule -l
+
+# Zobraziť POSIX ACL oprávnenia súboru (getfacl) | getfacl (get file access control list), <path> (napr. /etc/passwd)
+getfacl <path>

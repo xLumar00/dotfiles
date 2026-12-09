@@ -1,0 +1,39 @@
+% boot, grub, kernel
+
+# Obsah initial ramdisku (initrd/initramfs) | lsinitrd (ls = list + initrd = initial ramdisk)
+lsinitrd
+
+# Pridať parameter jadra v GRUB2 (grubby) | sudo (root), grubby (GRUB2), --update-kernel=ALL (všetky jadrá), --args= (pridať), "<args>" (napr. selinux=0)
+sudo grubby --update-kernel=ALL --args="<args>"
+
+# Odstrániť parameter jadra v GRUB2 (grubby) | sudo (root), grubby (GRUB2), --update-kernel=ALL (všetky jadrá), --remove-args= (odstrániť), "<args>" (parametre)
+sudo grubby --update-kernel=ALL --remove-args="<args>"
+
+# Nastaviť predvolené jadro v GRUB2 (grubby) | sudo (root), grubby (GRUB2), --set-default-index= (predvolené jadro), <index> (index napr. 0)
+sudo grubby --set-default-index=<index>
+
+# Pripojiť RO / na zápis (mount remount) | mount (pripojiť), -o (options), rw (read-write), , (oddeľovač), remount (znova pripojiť), / (koreň v emergency)
+mount -o rw,remount /
+
+% logs, journalctl
+
+# Sledovať logy naživo (follow) | journalctl (journal control), -f (follow = priebežne)
+journalctl -f
+
+# Logy konkrétnej služby (unit) | journalctl (journal control), -u (unit = služba), <service> (služba napr. httpd)
+journalctl -u <service>
+
+# Iba logy jadra (kernel) | journalctl (journal control), -k (kernel)
+journalctl -k
+
+# Logy od času (since napr. -2hours) | journalctl (journal control), --since= (od času napr. yesterday, -2hours), <time> (čas)
+journalctl --since=<time>
+
+# Logy v intervale od–do (since until) | journalctl (journal control), --since= (od), <start> (začiatok), --until= (do), <end> (koniec)
+journalctl --since=<start> --until=<end>
+
+# Zapísať vlastnú správu do logu (logger) | logger (zápis do journalu aj /var/log/messages), "<text>" (správa)
+logger "<text>"
+
+# Sledovať textový log súbor (tail follow) | tail (koniec súboru), -F (follow + retry po rotácii), <log_file> (napr. /var/log/messages)
+tail -F <log_file>

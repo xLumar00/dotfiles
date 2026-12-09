@@ -1,0 +1,63 @@
+% dnf, package
+
+# Aktualizácia systému (upgrade refresh) | sudo (root), dnf (Dandified YUM), upgrade (aktualizovať), --refresh (čerstvé metadáta)
+sudo dnf upgrade --refresh
+
+# Inštalácia balíčka (install) | sudo (root), dnf (Dandified YUM), install (nainštalovať), <package> (balíček)
+sudo dnf install <package>
+
+# Odstránenie balíčka (remove) | sudo (root), dnf (Dandified YUM), remove (odstrániť), <package> (balíček)
+sudo dnf remove <package>
+
+# Vyčistiť nepotrebné závislosti (autoremove) | sudo (root), dnf (Dandified YUM), autoremove (zmaže nepoužívané závislosti)
+sudo dnf autoremove
+
+# Hľadať balíček podľa názvu (search) | dnf (Dandified YUM), search (hľadať), <query> (výraz)
+dnf search <query>
+
+# Info o balíčku (verzia, licencia, repo) | dnf (Dandified YUM), info (detaily), <package> (balíček)
+dnf info <package>
+
+# História DNF transakcií (history list) | dnf (Dandified YUM), history (história), list (zoznam)
+dnf history list
+
+# Vrátiť DNF transakciu späť (history undo) | sudo (root), dnf (Dandified YUM), history (história), undo (odvrátiť), <transaction_id> (ID)
+sudo dnf history undo <transaction_id>
+
+% dnf, repo, cache
+
+# Vypísať povolené repozitáre (repolist) | dnf (Dandified YUM), repolist (zoznam aktívnych repozitárov)
+dnf repolist
+
+# Ktorý balíček poskytuje súbor (whatprovides) | dnf (Dandified YUM), repoquery (dotaz v repe), --whatprovides (kto poskytuje), <file_path> (napr. /usr/bin/vim)
+dnf repoquery --whatprovides <file_path>
+
+# Závislosti balíčka v repe (requires) | dnf (Dandified YUM), repoquery (dotaz v repe), --requires (vyžaduje), <package> (balíček)
+dnf repoquery --requires <package>
+
+# Čo balíček poskytuje v repe (provides) | dnf (Dandified YUM), repoquery (dotaz v repe), --provides (poskytuje), <package> (balíček)
+dnf repoquery --provides <package>
+
+# Ručne nainštalované balíčky (userinstalled) | dnf (Dandified YUM), repoquery (dotaz), --userinstalled (bez systémových závislostí)
+dnf repoquery --userinstalled
+
+# Balíček poskytujúci súbor/binárku (provides) | dnf (Dandified YUM), provides (poskytuje), <file_path> (cesta k súboru)
+dnf provides <file_path>
+
+# Obnoviť DNF cache metadát (makecache) | dnf (Dandified YUM), makecache (vytvoriť/obnoviť cache)
+dnf makecache
+
+# Vyčistiť DNF cache (clean all) | sudo (root), dnf (Dandified YUM), clean (vyčistiť), all (všetko v cache)
+sudo dnf clean all
+
+# Povoliť repo jednorazovo (enablerepo) | sudo (root), dnf (Dandified YUM), --enablerepo= (dočasne povoliť), <repo> (ID), install (inštalovať), <package> (balíček)
+sudo dnf --enablerepo=<repo> install <package>
+
+# Trvalo povoliť repo (config-manager) | sudo (root), dnf (Dandified YUM), config-manager (správa repa), --set-enabled (trvalo povoliť), <repo> (ID)
+sudo dnf config-manager --set-enabled <repo>
+
+# Stiahnuť zdrojový balíček SRPM (download) | dnf (Dandified YUM), download (stiahnuť), --source (zdrojový SRPM), <package> (balíček)
+dnf download --source <package>
+
+# Inštalovať build závislosti spec (builddep) | sudo (root), dnf (Dandified YUM), builddep (build dependencies), <spec_file> (súbor .spec)
+sudo dnf builddep <spec_file>

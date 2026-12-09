@@ -8,8 +8,8 @@
 # Notify and switch workspace.
 notify-send "Announcement" "Work mode enabled."
 
-hyprctl dispatch workspace 10
-hyprctl dispatch exec "[workspace 10] kitty nvim"
+hyprctl dispatch 'hl.dsp.focus({ workspace = "10" })'
+hyprctl dispatch 'hl.dsp.exec_cmd("kitty nvim", { workspace = "10" })'
 
 echo "Success"
 

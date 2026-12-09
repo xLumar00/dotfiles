@@ -1,0 +1,64 @@
+/* ==================================================================================================== */
+/* style.css */
+/* SwayNC notification and control-center styling. Colors are imported from colors.css. */
+/* ==================================================================================================== */
+
+
+/* ==================================================================================================== */
+/* Global */
+/* ==================================================================================================== */
+
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMonoNF-Regular";
+    font-size: 14px;
+}
+
+
+/* ==================================================================================================== */
+/* Notification window */
+/* ==================================================================================================== */
+
+.notification {
+    background-color: @background;    /* Background color */
+    border: 2px solid @color11;     /* Border width and color */
+    box-shadow: none;
+    text-shadow: none;
+
+}
+
+
+/* ==================================================================================================== */
+/* Notification text */
+/* ==================================================================================================== */
+
+.summary {
+    color: @color1;               /* Summary color */
+    font-weight: bold;
+}
+
+.body {
+    color: @foreground;               /* Body text color */
+}
+
+
+/* ==================================================================================================== */
+/* Control center */
+/* ==================================================================================================== */
+
+.control-center {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
+    background-repeat: no-repeat;
+    background-position: center 50%; /* Vertical position of the background image */
+    background-size: 600px 1170px;
+    
+    background-color: @semi_transparent;
+    border: 2px solid @color11;
+    border-radius: 0px;            /* Square panel corners */
+    box-shadow: none;
+    text-shadow: none;
+}
+
+
+/* ==================================================================================================== */

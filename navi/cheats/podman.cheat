@@ -1,0 +1,82 @@
+% podman, image, obraz
+
+# Hľadať obraz v registroch (podman search) | podman (kontajnery), search (hľadať obraz), <query> (napr. alpine)
+podman search <query>
+
+# Stiahnuť obraz z registra (podman pull) | podman (kontajnery), pull (stiahnuť), <image> (napr. alpine)
+podman pull <image>
+
+# Vypísať lokálne obrazy (podman images) | podman (kontajnery), images (zoznam stiahnutých obrazov)
+podman images
+
+# Zostaviť obraz z Dockerfile (podman build) | podman build (zostaviť), -t (tag = názov), <tag> (názov), -f (file = Dockerfile), <dockerfile> (cesta), <context_dir> (napr. .)
+podman build -t <tag> -f <dockerfile> <context_dir>
+
+# História vrstiev obrazu (image history) | podman image (obrazy), history (vrstvy obrazu), <image> (názov)
+podman image history <image>
+
+# Strom vrstiev obrazu (image tree) | podman image (obrazy), tree (strom vrstiev), <image> (názov)
+podman image tree <image>
+
+# Pozastaviť kontajner pred commit (pause) | podman (kontajnery), pause (pozastaviť procesy), <container> (kontajner)
+podman pause <container>
+
+# Uložiť kontajner ako nový obraz (commit) | podman (kontajnery), commit (vytvoriť obraz zo zmien kontajnera), <container> (zdroj), <new_image> (nový obraz)
+podman commit <container> <new_image>
+
+% podman, container
+
+# Spustiť interaktívny dočasný kontajner (run) | podman run (spustiť), --rm (remove po skončení), -t (tty), -i (interactive), --name (názov), <name>, <image> (obraz)
+podman run --rm -ti --name <name> <image>
+
+# Spustiť príkaz v bežiacom kontajneri (exec) | podman exec (execute vo vnútri), -t (tty), -i (interactive), <container> (bežiaci), <cmd> (napr. /bin/sh)
+podman exec -ti <container> <cmd>
+
+# Vypísať všetky kontajnery (podman ps -a) | podman ps (zoznam kontajnerov), -a (all = bežiace aj zastavené)
+podman ps -a
+
+# Vypísať kontajnery + namespaces (ps --ns) | podman ps (zoznam), -a (all), --ns (namespaces)
+podman ps -a --ns
+
+# Vypísať kontajnery + pody (ps --pod) | podman ps (zoznam), -a (all), --pod (priradenie k podom)
+podman ps -a --pod
+
+# Zmeny v FS kontajnera oproti obrazu (diff) | podman diff (rozdiely FS), <container> (kontajner)
+podman diff <container>
+
+# Zobraziť logy kontajnera (podman logs) | podman logs (výstup kontajnera), <container> (kontajner)
+podman logs <container>
+
+% podman, volume, port
+
+# Spustiť kontajner s portom a volume SELinux | podman run, -d (detached), -p (publish HOST:CONTAINER), -v (volume), :Z (SELinux kontext), <image> (obraz)
+podman run -d -p <host_port>:<container_port> -v <volume>:<container_path>:Z <image>
+
+# Vytvoriť Podman volume (volume create) | podman volume (zväzky), create (vytvoriť), <volume> (napr. myvol)
+podman volume create <volume>
+
+# Vypísať Podman volumes (volume ls) | podman volume (zväzky), ls (list = zoznam)
+podman volume ls
+
+# Nájsť Mountpoint cestu volume (inspect) | podman volume (zväzky), inspect (detaily + Mountpoint), <volume> (názov)
+podman volume inspect <volume>
+
+# Vypísať publikované porty (podman port -a) | podman port (mapovanie portov), -a (all = všetky kontajnery)
+podman port -a
+
+% podman, pod
+
+# Vytvoriť Podman pod (pod create -n) | podman pod (pody), create (vytvoriť), -n (name), <pod_name> (napr. nc-pod)
+podman pod create -n <pod_name>
+
+# Vypísať Podman pody (pod ls) | podman pod (pody), ls (list = zoznam)
+podman pod ls
+
+# Spustiť kontajner do existujúceho podu (run) | podman run, --pod (priradiť do podu), <pod_name> (pod), -d (detached = na pozadí), <image> (obraz)
+podman run --pod <pod_name> -d <image>
+
+# Zastaviť Podman pod (pod stop) | podman pod (pody), stop (zastaviť všetky kontajnery v pode), <pod_name> (pod)
+podman pod stop <pod_name>
+
+# Zmazať Podman pod (pod rm) | podman pod (pody), rm (remove = zmazať pod), <pod_name> (pod)
+podman pod rm <pod_name>

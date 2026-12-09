@@ -1,0 +1,22 @@
+% web, download, network, wget
+
+# Stiahnuť súbor z URL
+wget <url>
+
+# Stiahnuť súbor a premenovať výstup (uložiť pod vlastným názvom)
+wget -O <nazov_suboru> <url>
+
+# Pokračovať v prerušenom sťahovaní (resume)
+wget -c <url>
+
+# Tiché sťahovanie iba s progress barom (ideálne do bash skriptov)
+wget -q --show-progress <url>
+
+# Spustiť sťahovanie na pozadí (vytvorí záznam do wget-log)
+wget -b <url>
+
+# Obmedziť rýchlosť sťahovania (napr. 200k, 2m)
+wget --limit-rate=<rychlost> <url>
+
+# Rekurzívne stiahnuť priečinok bez lezenia do nadradených zložiek
+wget -r -np -k <url>

@@ -1,0 +1,22 @@
+% linux, hardware, inxi, system
+
+# Kompletný detailný výpis hardvéru s cenzúrou privátnych dát (pre fóra/reddit)
+inxi -Fxxxz
+
+# Grafika: GPU, Mesa ovládače, Wayland compositor, monitory a rozlíšenie
+inxi -Gxx
+
+# Batéria: Zdravie (condition), aktuálne nabitie, napätie a model
+inxi -B
+
+# Audio: PipeWire server, zvukové karty a ovládače
+inxi -A
+
+# Senzory: Teploty procesora/GPU a otáčky ventilátorov
+inxi -s
+
+# Disky: Prehľad fyzických diskov, teplota a SMART dáta
+inxi -Dxx
+
+# Zoznam aktívnych softvérových repozitárov (dnf repos)
+inxi -r

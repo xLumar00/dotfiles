@@ -1,0 +1,10 @@
+com.bitwarden.desktop
+com.github.flxzt.rnote
+com.jetbrains.Rider
+com.ktechpit.whatsie
+com.moonlight_stream.Moonlight
+com.spotify.Client
+com.super_productivity.SuperProductivity
+io.gitlab.adhami3310.Converter
+md.obsidian.Obsidian
+org.onlyoffice.desktopeditors

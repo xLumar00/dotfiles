@@ -1,0 +1,42 @@
+% luks, crypt, disk
+
+# LUKS: šifrovať disk s heslom (luksFormat) | cryptsetup (LUKS), luksFormat (naformátovať na LUKS), <device> (napr. /dev/disk0)
+cryptsetup luksFormat <device>
+
+# LUKS: šifrovať disk s keyfile (luksFormat) | cryptsetup (LUKS), luksFormat (naformátovať na LUKS), <device> (zariadenie), <keyfile> (napr. /root/disk0key)
+cryptsetup luksFormat <device> <keyfile>
+
+# LUKS: otvoriť/dešifrovať disk (open keyfile) | cryptsetup (LUKS), open (kratšie luksOpen -> /dev/mapper/<mapper_name>), <device> (zdroj), --key-file (kľúč), <keyfile> (cesta)
+cryptsetup open <device> <mapper_name> --key-file <keyfile>
+
+# LUKS: zatvoriť dešifrovaný mapper (close) | cryptsetup (LUKS), close (kratšie luksClose, po umount), <mapper_name> (názov v /dev/mapper/)
+cryptsetup close <mapper_name>
+
+# LUKS: pridať ďalší kľúč do slotu (luksAddKey) | cryptsetup (LUKS), luksAddKey (pridať kľúč), <device> (LUKS disk), <new_keyfile> (nový keyfile)
+cryptsetup luksAddKey <device> <new_keyfile>
+
+# LUKS: vypísať hlavičku a 8 slotov (luksDump) | cryptsetup (LUKS), luksDump (výpis hlavičky a obsadených slotov), <device> (LUKS disk)
+cryptsetup luksDump <device>
+
+# eCryptfs: pripojiť ~/Private (mount) | ecryptfs-mount-private (manuálne pripojenie šifrovaného ~/Private v konzole)
+ecryptfs-mount-private
+
+% backup, zaloha, rdiff
+
+# Záloha adresára (rdiff-backup) | rdiff-backup (inkrementálna záloha), <source_dir> (zdroj), <backup_dir> (cieľ zálohy)
+rdiff-backup <source_dir> <backup_dir>
+
+# Záloha s vynechaním súboru (exclude) | rdiff-backup (záloha), --exclude (vynechať), <exclude_path> (vynechaný súbor), <source_dir> (zdroj), <backup_dir> (cieľ)
+rdiff-backup --exclude <exclude_path> <source_dir> <backup_dir>
+
+# Obnoviť súbor k času (restore -r napr. 1h) | rdiff-backup (obnova), -r (restore-as-of: now / číslo+[smhDWMY] / ISO), <time> (čas), <backup_file> (zo zálohy), <dest_file> (cieľ)
+rdiff-backup -r <time> <backup_file> <dest_file>
+
+# Overiť integritu zálohy (verify) | rdiff-backup (záloha), --verify (kontrola integrity dát), <backup_dir> (adresár zálohy)
+rdiff-backup --verify <backup_dir>
+
+# Zoznam verzií/prírastkov (list-increments) | rdiff-backup (záloha), --list-increments (zoznam bodov obnovy), <backup_dir> (adresár zálohy)
+rdiff-backup --list-increments <backup_dir>
+
+# Zmazať staré zálohy (remove-older-than 1W) | rdiff-backup (záloha), --remove-older-than (zmazať staršie než), <time> (napr. 1W = týždeň), <backup_dir> (záloha)
+rdiff-backup --remove-older-than <time> <backup_dir>

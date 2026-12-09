@@ -1,0 +1,22 @@
+% power, session, system, hyprland
+
+# Odhlásiť sa z Hyprlandu (návrat do tty) | hyprctl (Hyprland CLI), dispatch (vykonať), '...' (Lua kód), hl (Hyprland), .dsp (dispatcher), .exit() (ukončiť)
+hyprctl dispatch 'hl.dsp.exit()'
+
+# Úplne odhlásiť používateľa (Hyprland aj tty) | loginctl (správa prihlásení), terminate-user (ukončiť relácie), $ (premenná), USER (aktuálny používateľ)
+loginctl terminate-user $USER
+
+# Zamknúť obrazovku | hyprlock (Hyprland zámok obrazovky)
+hyprlock
+
+# Vypnúť displej (zobudí klávesa/myš) | sleep 1 (pauza 1s), && (potom), hyprctl (Hyprland CLI), dispatch (vykonať), '...' (Lua), hl.dsp.dpms (DPMS = napájanie displeja), ({ action = "disable" }) (parametre: vypnúť)
+sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })'
+
+# Uspať počítač (režim spánku) | systemctl (systemd CLI), suspend (uspať do RAM)
+systemctl suspend
+
+# Reštartovať počítač | systemctl (systemd CLI), reboot (reštart)
+systemctl reboot
+
+# Vypnúť počítač | systemctl (systemd CLI), poweroff (úplné vypnutie)
+systemctl poweroff

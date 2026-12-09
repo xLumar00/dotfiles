@@ -6,7 +6,7 @@
 return {
   {
     "NvChad/nvim-colorizer.lua",
-    enabled = true,
+    event = "LazyFile",
     opts = {
       filetypes = { "*" },
       user_default_options = {
@@ -20,6 +20,5 @@ return {
     },
   },
 }
-
 
 -- ====================================================================================================

@@ -7,7 +7,7 @@
 
 # Optional number of log lines (default: 200).
 LINES="${1:-200}"
-LOG_DIR="$HOME/logs"
+LOG_DIR="$HOME/.config/admin/logs"
 FILE="$LOG_DIR/recent_errors.log"
 
 # Create the log directory and write the report.
@@ -19,6 +19,5 @@ mkdir -p "$LOG_DIR" || exit 1
 } >"$FILE"
 
 echo "$FILE ($(wc -l <"$FILE") lines)"
-
 
 # ====================================================================================================

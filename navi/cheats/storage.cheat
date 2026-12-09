@@ -1,0 +1,104 @@
+% storage, file, dd
+
+# Prázdny súbor veľkosti (truncate image) | truncate (veľkosť súboru), -s (size), <size> (napr. 100M), <file> (napr. disk.img)
+truncate -s <size> <file>
+
+# Súbor vyplnený nulami (dd /dev/zero) | dd (data duplicator), if= (input /dev/zero), of= (output), bs= (block size 1MiB), count= (počet blokov), <file> (cieľ), <count> (MiB)
+dd if=/dev/zero of=<file> bs=1MiB count=<count>
+
+# Súbor náhodných bajtov (dd random keyfile) | dd (data duplicator), if= (input /dev/urandom), of= (output), bs= (1024 B), count= (1 blok), <keyfile> (napr. /root/disk0key)
+dd if=/dev/urandom of=<keyfile> bs=1024 count=1
+
+% storage, loop, losetup
+
+# Pripojiť image na voľný loop (losetup) | losetup (loop setup), -f (find voľný), --show (vypíš /dev/loopX), <disk_img> (súbor obrazu)
+losetup -f --show <disk_img>
+
+# Vypísať pripojené loop zariadenia (list) | losetup (bez argumentov vypíše aktívne loop zariadenia)
+losetup
+
+# Odpojiť jedno loop zariadenie (detach) | losetup (loop setup), -d (detach jedno), <loop_device> (napr. /dev/loop0)
+losetup -d <loop_device>
+
+# Odpojiť všetky loop zariadenia (detach all) | losetup (loop setup), -D (detach all = všetky)
+losetup -D
+
+% storage, disk, fs, uuid
+
+# Prehľad diskov, FS, UUID, mountpoint (lsblk) | lsblk (list block devices), -f (filesystems = typ FS, LABEL, UUID, mountpoint)
+lsblk -f
+
+# Prehľad diskov + stĺpec UUID (lsblk) | lsblk (list block devices), -o (output columns), +UUID (pridať stĺpec UUID)
+lsblk -o +UUID
+
+# Zistiť UUID a LABEL zariadení (blkid) | blkid (blk = block + id = identifikátory FS/UUID/LABEL)
+blkid
+
+# Vytvoriť ext4 súborový systém (format mkfs) | mkfs.ext4 (make filesystem ext4), <device> (napr. /dev/loop0)
+mkfs.ext4 <device>
+
+# Voľné miesto na diskoch v MB/GB (df space) | df (disk free), -h (human-readable = MB/GB)
+df -h
+
+% mount, umount, disk
+
+# Pripojiť disk / FS do adresára (mount) | mount (pripojiť), <device> (napr. /dev/loop0), <mountpoint> (napr. /mnt/fs)
+mount <device> <mountpoint>
+
+# Odpojiť pripojený FS (umount) | umount (unmount = odpojiť), <mountpoint> (napr. /mnt/fs)
+umount <mountpoint>
+
+# Pripojiť všetko z /etc/fstab (mount test) | mount (pripojiť), -a (all = všetky záznamy z /etc/fstab)
+mount -a
+
+% lvm, storage, disk
+
+# LVM: vytvoriť PV fyzický zväzok (pvcreate) | pvcreate (physical volume create), <device> (napr. /dev/loop0)
+pvcreate <device>
+
+# LVM: vytvoriť VG skupinu zväzkov (vgcreate) | vgcreate (volume group create), <vg_name> (napr. vg0), <device> (PV napr. /dev/loop0)
+vgcreate <vg_name> <device>
+
+# LVM: vytvoriť LV logický zväzok (lvcreate) | lvcreate (logical volume create), -n (name), <lv_name> (napr. lv0), -L (size), <size> (napr. 400M), <vg_name> (VG)
+lvcreate -n <lv_name> -L <size> <vg_name>
+
+# LVM: zväčšiť LV (extend resize) | lvextend (logical volume extend), -L (size), + (pridať), <size> (napr. 200M), /dev/<vg_name>/<lv_name> (cesta k LV)
+lvextend -L +<size> /dev/<vg_name>/<lv_name>
+
+# LVM: zväčšiť ext4 FS na veľkosť LV (resize) | resize2fs (zväčšiť ext2/3/4 FS), /dev/<vg_name>/<lv_name> (cesta k LV)
+resize2fs /dev/<vg_name>/<lv_name>
+
+# LVM: odstrániť LV (remove, 1. krok po umount) | lvremove (logical volume remove), /dev/<vg_name>/<lv_name> (cesta k LV)
+lvremove /dev/<vg_name>/<lv_name>
+
+# LVM: odstrániť VG (remove, 2. krok) | vgremove (volume group remove), <vg_name> (názov VG)
+vgremove <vg_name>
+
+# LVM: odstrániť PV (remove, 3. krok) | pvremove (physical volume remove), <device> (PV zariadenie)
+pvremove <device>
+
+# LVM: zoznam záloh metadát VG (restore list) | vgcfgrestore (VG config restore), --list (zálohy v /etc/lvm/archive/), <vg_name> (názov VG)
+vgcfgrestore --list <vg_name>
+
+# LVM: deaktivovať LV pred obnovou (lvchange) | lvchange (LV change), -a (activate), n (no = deaktivovať), /dev/<vg_name>/<lv_name> (LV)
+lvchange -an /dev/<vg_name>/<lv_name>
+
+# LVM: obnoviť metadáta VG zo zálohy (restore) | vgcfgrestore (VG config restore), <vg_name> (VG), -f (file), <archive_file> (súbor v /etc/lvm/archive/)
+vgcfgrestore <vg_name> -f <archive_file>
+
+% raid, mdadm, disk
+
+# RAID: vytvoriť SW RAID pole (create) | mdadm (MD admin), --create (vytvoriť), <md_device> (/dev/md0), --level= (napr. 1), --raid-devices= (napr. 2), <dev1> <dev2> (disky)
+mdadm --create <md_device> --level=<level> --raid-devices=<count> <dev1> <dev2>
+
+# RAID: detailný stav RAID poľa (detail status) | mdadm (MD admin), --detail (detailný stav), <md_device> (napr. /dev/md0)
+mdadm --detail <md_device>
+
+# RAID: rýchly stav z jadra (/proc/mdstat) | cat (vypísať), /proc/mdstat (stav všetkých MD RAID polí)
+cat /proc/mdstat
+
+# RAID: zastaviť RAID pole (stop) | mdadm (MD admin), --stop (zastaviť pole), <md_device> (napr. /dev/md0)
+mdadm --stop <md_device>
+
+# RAID: nahradiť chybný disk (fail remove add) | mdadm (MD admin), <md_device> (pole), --fail (chybný), --remove (odstrániť), <bad_dev> (chybný), --add (pridať), <new_dev> (náhradný)
+mdadm <md_device> --fail <bad_dev> --remove <bad_dev> --add <new_dev>
